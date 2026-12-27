@@ -52,44 +52,26 @@ footer{margin-top:20px;font-size:15px}footer p{margin:0 0 6px;max-width:68ch}
 <div id="shelf" role="img" aria-label="Estantería con el progreso de la ronda"></div>
 <section id="card"></section>
 <footer><p>Sin ayuda ganas 100 puntos. Cada pista o fallo resta 25, y con las cuatro opciones a la vista el acierto vale 25.</p>
-<p>Prototipo con 16 libros: las frases se repiten a los pocos días.</p></footer>
+<p>Hay 180 frases de 120 obras, cotejadas con ediciones en dominio público.</p></footer>
 </main>
+<script src="frases.js"></script>
 <script>{
-const G='https://www.gutenberg.org/',P='Traducción hecha para este juego. Original: ';
-// q frase · t título · a autor · y año · c pistas · o opciones falsas · n nota · u fuente · k otros títulos válidos
-const B=[
-{q:'…observaban esta Tierra con ojos envidiosos y, lenta pero inexorablemente, trazaban sus planes contra nosotros.',t:'La guerra de los mundos',a:'H. G. Wells',y:1898,c:['Novela inglesa de ciencia ficción de finales del siglo XIX.','Los observadores están en Marte.'],o:['La máquina del tiempo|H. G. Wells','De la Tierra a la Luna|Julio Verne','El mundo perdido|Arthur Conan Doyle'],n:P+'«regarded this earth with envious eyes, and slowly and surely drew their plans against us»',u:'files/36/36-h/36-h.htm',h:'#c8321f'},
-{q:'Aquí estamos todos locos. Yo estoy loco. Tú estás loca.',t:'Alicia en el país de las maravillas',a:'Lewis Carroll',y:1865,c:['Clásico inglés del siglo XIX, escrito para una niña.','Quien habla es un gato.'],o:['Peter Pan|J. M. Barrie','El mago de Oz|L. Frank Baum','A través del espejo|Lewis Carroll'],n:P+'«we’re all mad here. I’m mad. You’re mad.»',u:'files/11/11-h/11-h.htm',k:['alicia','alice in wonderland'],h:'#0b7a75'},
-{q:'¿Sabes en qué veo que las comiste tres a tres? En que comía yo dos a dos y callabas.',t:'Lazarillo de Tormes',a:'Anónimo',y:1554,c:['Obra española del siglo XVI.','Un ciego y su criado comparten un racimo de uvas.'],o:['El Buscón|Francisco de Quevedo','Guzmán de Alfarache|Mateo Alemán','Rinconete y Cortadillo|Miguel de Cervantes'],n:'El ciego descubre la trampa porque el muchacho no protestó.',u:'files/320/320-h/320-h.htm',k:['el lazarillo','la vida de lazarillo de tormes'],h:'#8a4b08'},
-{q:'La única manera de librarse de una tentación es ceder a ella.',t:'El retrato de Dorian Gray',a:'Oscar Wilde',y:1890,c:['Única novela de un dramaturgo irlandés.','Alguien envejece en un lienzo.'],o:['El fantasma de Canterville|Oscar Wilde','Las amistades peligrosas|Choderlos de Laclos','Drácula|Bram Stoker'],n:P+'«The only way to get rid of a temptation is to yield to it.»',u:'files/174/174-h/174-h.htm',k:['dorian gray'],h:'#6b2a86'},
-{q:'…siempre que hay un noviembre húmedo y lluvioso en mi alma…',t:'Moby Dick',a:'Herman Melville',y:1851,c:['Novela estadounidense del siglo XIX.','Cuando se siente así, el narrador se hace a la mar.'],o:['La isla del tesoro|Robert Louis Stevenson','Lobo de mar|Jack London','El corazón de las tinieblas|Joseph Conrad'],n:P+'«whenever it is a damp, drizzly November in my soul»',u:'files/2701/2701-h/2701-h.htm',k:['moby dick o la ballena','la ballena'],h:'#33506b'},
-{q:'La heroica ciudad dormía la siesta.',t:'La Regenta',a:'Leopoldo Alas «Clarín»',y:1884,c:['Novela española del siglo XIX.','La ciudad se llama Vetusta.'],o:['Fortunata y Jacinta|Benito Pérez Galdós','Los pazos de Ulloa|Emilia Pardo Bazán','Pepita Jiménez|Juan Valera'],n:'Es la primera frase de la novela.',u:'files/17073/17073-h/17073-h.htm',h:'#a3194b'},
-{q:'Escúchelos: los hijos de la noche. ¡Qué música la suya!',t:'Drácula',a:'Bram Stoker',y:1897,c:['Novela gótica contada con diarios y cartas.','Se oye aullar a los lobos cerca de un castillo.'],o:['Frankenstein|Mary Shelley','Carmilla|Sheridan Le Fanu','Otra vuelta de tuerca|Henry James'],n:P+'«Listen to them—the children of the night. What music they make!»',u:'files/345/345-h/345-h.htm',h:'#7d1020'},
-{q:'¡Cuál gritan esos malditos!\nPero ¡mal rayo me parta\nsi, en concluyendo la carta,\nno pagan caros sus gritos!',t:'Don Juan Tenorio',a:'José Zorrilla',y:1844,c:['Drama romántico español en verso.','Es tradición representarlo alrededor de Todos los Santos.'],o:['El burlador de Sevilla|Tirso de Molina','Don Álvaro o la fuerza del sino|Duque de Rivas','El estudiante de Salamanca|José de Espronceda'],n:'Así empieza la obra.',u:'files/5201/5201-h/5201-h.htm',k:['el tenorio'],h:'#9a5b00'},
-{q:'«¿Qué me ha ocurrido?», pensó. No era un sueño.',t:'La metamorfosis',a:'Franz Kafka',y:1915,c:['Relato largo escrito en alemán.','Acaba de despertarse con muchas más patas de las habituales.'],o:['El proceso|Franz Kafka','El extranjero|Albert Camus','La náusea|Jean-Paul Sartre'],n:P+'«Was ist mit mir geschehen?» dachte er. Es war kein Traum.',u:'files/22367/22367-h/22367-h.htm',k:['la transformacion'],h:'#4f5d1a'},
-{q:'Es pasable, pero no lo bastante guapa como para tentarme.',t:'Orgullo y prejuicio',a:'Jane Austen',y:1813,c:['Novela inglesa de principios del siglo XIX.','Lo dice en un baile un hombre rico que se arrepentirá.'],o:['Emma|Jane Austen','Jane Eyre|Charlotte Brontë','Cumbres borrascosas|Emily Brontë'],n:P+'«She is tolerable: but not handsome enough to tempt me»',u:'files/1342/1342-h/1342-h.htm',h:'#0b7a75'},
-{q:'…y así, del poco dormir y del mucho leer, se le secó el celebro, de manera que vino a perder el juicio.',t:'Don Quijote de la Mancha',a:'Miguel de Cervantes',y:1605,c:['Novela española del siglo XVII.','Lo que leía eran libros de caballerías.'],o:['Novelas ejemplares|Miguel de Cervantes','El licenciado Vidriera|Miguel de Cervantes','Amadís de Gaula|Garci Rodríguez de Montalvo'],n:'«Celebro» es la forma antigua de «cerebro».',u:'cache/epub/2000/pg2000.txt',k:['el quijote','don quijote','quijote'],h:'#8a4b08'},
-{q:'Fue en una lúgubre noche de noviembre cuando contemplé el fruto de mis esfuerzos.',t:'Frankenstein',a:'Mary Shelley',y:1818,c:['Novela gótica escrita por una autora muy joven.','El fruto de esos esfuerzos abre los ojos.'],o:['El extraño caso del Dr. Jekyll y Mr. Hyde|R. L. Stevenson','La isla del doctor Moreau|H. G. Wells','Drácula|Bram Stoker'],n:P+'«It was on a dreary night of November that I beheld the accomplishment of my toils.»',u:'files/84/84-h/84-h.htm',k:['el moderno prometeo'],h:'#33506b'},
-{q:'Aquí me pongo a cantar\nal compás de la vigüela,\nque el hombre que lo desvela\nuna pena estraordinaria…',t:'Martín Fierro',a:'José Hernández',y:1872,c:['Poema narrativo del siglo XIX.','Quien canta es un gaucho argentino.'],o:['Don Segundo Sombra|Ricardo Güiraldes','Facundo|Domingo F. Sarmiento','Romancero gitano|Federico García Lorca'],n:'Son los primeros versos del poema.',u:'files/14765/14765-0.txt',k:['el gaucho martin fierro'],h:'#1f6b3a'},
-{q:'Usted ve, pero no observa. La diferencia es clara.',t:'Las aventuras de Sherlock Holmes',a:'Arthur Conan Doyle',y:1892,c:['Colección de relatos británicos.','Se lo dice a su amigo médico.'],o:['Los crímenes de la calle Morgue|Edgar Allan Poe','Asesinato en el Orient Express|Agatha Christie','La piedra lunar|Wilkie Collins'],n:'Del relato «Escándalo en Bohemia». '+P+'«You see, but you do not observe. The distinction is clear.»',u:'files/1661/1661-h/1661-h.htm',k:['sherlock holmes','escandalo en bohemia'],h:'#5b3a1e'},
-{q:'Era el mejor de los tiempos, era el peor de los tiempos, era la edad de la sabiduría, era la edad de la insensatez…',t:'Historia de dos ciudades',a:'Charles Dickens',y:1859,c:['Novela inglesa ambientada en la Revolución francesa.','El título cuenta Londres y París.'],o:['Los miserables|Victor Hugo','Grandes esperanzas|Charles Dickens','Guerra y paz|León Tolstói'],n:P+'«It was the best of times, it was the worst of times…»',u:'files/98/98-h/98-h.htm',k:['un cuento de dos ciudades'],h:'#a3194b'},
-{q:'¡Oh bienaventuradas orejas mías, que indignamente tan gran palabra habéis oído!',t:'La Celestina',a:'Fernando de Rojas',y:1499,c:['Obra española de finales del siglo XV.','Un enamorado malinterpreta a la dama; después buscará a una alcahueta.'],o:['El caballero de Olmedo|Lope de Vega','Libro de buen amor|Arcipreste de Hita','Cárcel de amor|Diego de San Pedro'],n:'Lo dice Calisto en la primera escena. Ortografía modernizada.',u:'cache/epub/1619/pg1619-images.html',k:['tragicomedia de calisto y melibea','calisto y melibea'],h:'#6b2a86'}];
-
 const $=i=>document.getElementById(i),card=$('card'),N=5;
 const d0=new Date(),today=Math.round((Date.UTC(d0.getFullYear(),d0.getMonth(),d0.getDate())-Date.UTC(2026,11,27))/864e5);
 const mod=(a,b)=>(a%b+b)%b,load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const fresh=(r,p)=>({day:today,r,practice:p,i:0,lv:0,pts:[],ans:false,ok:false});
 let s,msg='';
-const book=i=>B[mod(s.r*N+i,B.length)];
+const TONO=['#c8321f','#0b7a75','#8a4b08','#6b2a86','#33506b','#a3194b','#4f5d1a','#7d1020','#1f6b3a','#5b3a1e'],IDS=Object.keys(LIBROS);
+const book=i=>{const f=FRASES[mod(s.r*N+i,FRASES.length)],l=LIBROS[f.b];return{...l,...f,k:l.k,c:[l.c,f.c],h:TONO[IDS.indexOf(f.b)%TONO.length]}};
 const norm=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(w=>w&&!/^(el|la|los|las|un|una|de|del|y|en|the|of)$/.test(w)).join(' ');
 const dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
 const near=(g,t)=>{t=norm(t);return !!g&&dist(g,t)<=(/^\d+$/.test(t)?0:Math.floor(t.length/6))};
-const shuffle=(b)=>{const l=[b.t+'|'+b.a,...b.o],k=mod(b.y*7+b.q.length,4);[l[0],l[k]]=[l[k],l[0]];return l};
+const shuffle=(b)=>{const l=[[b.t,b.a],...b.o],k=mod(b.q.length*7+b.t.length,4);[l[0],l[k]]=[l[k],l[0]];return l};
 const worth=()=>[100,75,50,25][s.lv];
 function finish(ok){s.ans=true;s.ok=ok;s.pts.push(ok?worth():0);
  if(!s.practice&&s.pts.length===N){const h=load('libros-racha')||{n:0,last:null};if(h.last!==s.day)save('libros-racha',{n:h.last===s.day-1?h.n+1:1,last:s.day})}
  msg='';keep();draw('next')}
-function keep(){if(!s.practice)save('libros-hoy-2',s)}
+function keep(){if(!s.practice)save('libros-hoy-3',s)}
 function help(m){s.lv++;msg=m||'';keep();draw(s.lv===3?'opt0':'guess')}
 function guess(v){const g=norm(v),b=book(s.i);if(!g)return;
  if([b.t,...(b.k||[])].some(t=>near(g,t)))return finish(true);
@@ -102,13 +84,13 @@ function draw(f){shelf();$('day').textContent=s.practice?'Ronda de práctica':'R
  const b=book(s.i),sum=s.pts.reduce((a,c)=>a+c,0);
  card.append(el('div',{className:'top'},el('span',{textContent:`Frase ${s.i+1} de ${N}`}),el('span',{},s.ans?'Llevas ':'Vale ',el('b',{textContent:(s.ans?sum:worth())+' puntos'}))),el('blockquote',{textContent:b.q}));
  if(s.ans){card.append(el('p',{className:'res '+(s.ok?'good':'bad'),textContent:s.ok?`¡Acertaste! +${s.pts.at(-1)} puntos`:'Esta vez no. Era:'}),el('h2',{textContent:b.t}),el('p',{textContent:`${b.a}, ${b.y}`,style:'margin:0'}));
-  const n=el('p',{className:'note',textContent:b.n+' '});if(b.u)n.append(el('a',{href:G+b.u,target:'_blank',rel:'noopener',textContent:'Ver el texto en Project Gutenberg'}));
+  const n=el('p',{className:'note',textContent:(b.n?b.n+' ':'')+(b.v?`Traducción hecha para este juego. ${b.i?'Versión inglesa':'Original'}: «${b.v}». `:'')});n.append(el('a',{href:'https://www.gutenberg.org/ebooks/'+b.g,target:'_blank',rel:'noopener',textContent:'Leer el libro en Project Gutenberg'}));
   card.append(n,el('button',{id:'next',className:'main',textContent:s.i<N-1?'Siguiente frase':'Ver resultado',onclick(){s.i++;s.lv=0;s.ans=false;keep();draw(s.i<N?'guess':'share')}}))}
  else{if(s.lv)card.append(el('ul',{className:'clues'},...b.c.slice(0,Math.min(s.lv,2)).map(c=>el('li',{textContent:c}))));
   if(s.lv<3){const inp=el('input',{id:'guess',placeholder:'Título del libro',autocomplete:'off',ariaLabel:'Título del libro'});
    card.append(el('form',{onsubmit(e){e.preventDefault();guess(inp.value)}},inp,el('button',{className:'main',textContent:'Comprobar'})),
    el('div',{className:'help'},...(s.lv<2?[el('button',{id:'clue',textContent:'Dame una pista',onclick:()=>help()})]:[]),el('button',{id:'four',textContent:'Ver 4 opciones',onclick(){s.lv=2;help()}})))}
-  else card.append(el('div',{className:'opts'},...shuffle(b).map((o,i)=>{const[t,a]=o.split('|');return el('button',{id:'opt'+i,onclick:()=>finish(t===b.t)},t,el('small',{textContent:a}))})));
+  else card.append(el('div',{className:'opts'},...shuffle(b).map((o,i)=>{const[t,a]=o;return el('button',{id:'opt'+i,onclick:()=>finish(t===b.t)},t,el('small',{textContent:a}))})));
   card.append(el('p',{id:'msg',role:'status',textContent:msg}))}
  if(f)$(f)?.focus({preventScroll:true})}
 function end(f){const sum=s.pts.reduce((a,c)=>a+c,0),h=load('libros-racha');
@@ -119,6 +101,6 @@ function end(f){const sum=s.pts.reduce((a,c)=>a+c,0),h=load('libros-racha');
  el('ul',{className:'list'},...s.pts.map((p,i)=>el('li',{},el('span',{textContent:book(i).t}),el('b',{textContent:p})))),
  el('div',{className:'help'},el('button',{id:'share',className:'main',textContent:'Copiar resultado',async onclick(){try{await navigator.clipboard.writeText(txt);say.textContent='Copiado.'}catch{say.textContent=txt}}}),el('button',{id:'again',textContent:'Practicar otra ronda',onclick(){s=fresh(s.r+1,true);msg='';draw('guess')}})),say);
  if(f)$(f)?.focus({preventScroll:true})}
-function start(d){const l=load('libros-hoy-2');s=d&&d.s&&d.s.day===today?d.s:l&&l.day===today?l:fresh(today,false);draw();if(d&&d.v&&$('guess'))$('guess').value=d.v}
+function start(d){const l=load('libros-hoy-3');s=d&&d.s&&d.s.day===today?d.s:l&&l.day===today?l:fresh(today,false);draw();if(d&&d.v&&$('guess'))$('guess').value=d.v}
 start();
 }</script></body></html>
