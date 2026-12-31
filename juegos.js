@@ -22,7 +22,7 @@ const estilo=el('style',{textContent:`
 section{padding:14px 0 18px;font-size:16px;line-height:1.25;color:inherit}
 p{margin:0 0 8px;font-weight:700}
 p a{color:inherit}
-div{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+div{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px}
 div a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 12px;border-radius:12px;text-decoration:none;box-shadow:0 0 0 1.5px #ffffff59}
 b{font-weight:700}
 span{font-size:14px;font-weight:500}
