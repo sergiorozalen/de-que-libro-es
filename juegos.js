@@ -11,6 +11,7 @@ const JUEGOS=[
  {web:'party',nombre:'Mr and Mrs',idioma:'en',icono:['M22 24A17 17 0 1 0 22 58 17 17 0 1 0 22 24ZM22 32A9 9 0 1 1 22 50 9 9 0 1 1 22 32ZM44 24A17 17 0 1 0 44 58 17 17 0 1 0 44 24ZM44 32A9 9 0 1 1 44 50 9 9 0 1 1 44 32Z','M37 14 41 7H47L51 14 44 23Z'],es:'Para parejas, en inglés',en:'For couples'},
  {web:'dilemmas',nombre:'Dilemmas',idioma:'en',icono:['M29 10H35V50H46V58H18V50H29ZM4 36H26Q24 46 15 46 6 46 4 36ZM38 36H60Q58 46 49 46 40 46 38 36Z','M10 16H54M15 16 6 36M15 16 24 36M49 16 40 36M49 16 58 36'],es:'Para discutir, en inglés',en:'For arguing'},
  {web:'singroulette',nombre:'SingRoulette',idioma:'en',icono:['M44 4A16 16 0 1 1 44 36 16 16 0 1 1 44 4ZM29 27 37 35 13 58Q9 61 6 58 3 55 6 51Z','M32 12 52 32M44 4 60 20M29 20 44 35'],es:'Karaoke al azar, en inglés',en:'Karaoke roulette'},
+ {web:'lasthandup',nombre:'Last Hand Up',idioma:'en',icono:['M20 60V46L7 33Q5 26 12 27L20 34V15Q23 10 27 15V28 9Q31 4 35 9V28 12Q39 7 43 12V30 19Q47 14 51 19V42Q50 50 44 54V60Z',''],es:'Para confesar, en inglés',en:'For owning up'},
 ];
 const sitio=document.getElementById('juegos');
 if(!sitio||sitio.shadowRoot)return;
