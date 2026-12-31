@@ -14,6 +14,7 @@ const JUEGOS=[
  {web:'singroulette',nombre:'SingRoulette',idioma:'en',icono:['M44 4A16 16 0 1 1 44 36 16 16 0 1 1 44 4ZM29 27 37 35 13 58Q9 61 6 58 3 55 6 51Z','M32 12 52 32M44 4 60 20M29 20 44 35'],es:'Karaoke al azar, en inglés',en:'Karaoke roulette'},
  {web:'humroulette',nombre:'HumRoulette',idioma:'en',icono:['M4 36H14Q18 36 18 40V54Q18 58 14 58H10Q4 58 4 50ZM60 36H50Q46 36 46 40V54Q46 58 50 58H54Q60 58 60 50Z','M7 36V32A25 25 0 0 1 57 32V36'],es:'Para tararear, en inglés',en:'Hum it, guess it'},
  {web:'lasthandup',nombre:'Last Hand Up',idioma:'en',icono:['M20 60V46L7 33Q5 26 12 27L20 34V15Q23 10 27 15V28 9Q31 4 35 9V28 12Q39 7 43 12V30 19Q47 14 51 19V42Q50 50 44 54V60Z',''],es:'Para confesar, en inglés',en:'For owning up'},
+ {web:'movieroulette',nombre:'MovieRoulette',idioma:'en es',icono:['M12 26H52L46 60H18ZM12 26Q4 18 14 14 16 4 26 8 34 2 40 8 52 6 51 15 60 20 52 26Z','M25 26 27 60M39 26 37 60'],es:'Películas con mímica',en:'Film charades'},
 ];
 const sitio=document.getElementById('juegos');
 if(!sitio)return;
