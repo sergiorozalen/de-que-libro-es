@@ -8,3 +8,14 @@ Es una web estática, sin compilación, servidor ni cookies. El progreso y la ra
 - **Añadir frases:** edita `frases.js`. Los campos están explicados en sus comentarios. Cada cinco frases seguidas forman una ronda.
 - **Contenido:** usa solo obras en dominio público, y traducciones propias o también en dominio público.
 - **Publicarlo:** Settings > Pages > Deploy from a branch > `main` / root.
+
+## Lista común de juegos
+
+`juegos.js` pinta «Más juegos de…» en todos los juegos de irreflexiones.com. Todos cargan este mismo archivo desde https://libros.irreflexiones.com/juegos.js, así que la lista y el nombre común se cambian solo aquí. No lo muevas ni lo borres sin cambiar antes los demás juegos. Si no carga, cada juego sigue funcionando sin la lista.
+
+Para que un juego nuevo la muestre, añade su línea en `juegos.js` y pega esto en su página:
+
+```html
+<div id="juegos"></div>
+<script async src="https://libros.irreflexiones.com/juegos.js" onerror="document.getElementById('juegos').style.display='none'"></script>
+```
