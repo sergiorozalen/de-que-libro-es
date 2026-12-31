@@ -4,7 +4,7 @@
 // - Para añadir un juego: una línea más en JUEGOS (y pegar en su página el bloque del README).
 //   web: subdominio; idioma: el del juego; fondo y tinta: sus colores; es y en: qué es, en cada idioma.
 (()=>{try{
-const MARCA={nombre:'Irreflexiones',url:'https://irreflexiones.com/vamos-a-jugar/'};
+const MARCA={nombre:'Irreflection Games',url:'https://irreflexiones.com/vamos-a-jugar/'};
 const JUEGOS=[
  {web:'libros',nombre:'¿De qué libro es?',idioma:'es',fondo:'#1d3fbb',tinta:'#fff',es:'Cinco frases al día',en:'Guess the book, in Spanish'},
  {web:'peliculas',nombre:'¿De qué película es?',idioma:'es',fondo:'#9c1428',tinta:'#fff',es:'Cinco frases al día',en:'Guess the film, in Spanish'},
@@ -32,5 +32,5 @@ const marca=el('a',{href:MARCA.url,textContent:MARCA.nombre});
 const lista=el('div',{},...otros.map(j=>{
  const a=el('a',{href:`https://${j.web}.irreflexiones.com/`},el('b',{textContent:j.nombre,lang:j.idioma}),el('span',{textContent:es?j.es:j.en}));
  a.style.background=j.fondo;a.style.color=j.tinta;return a}));
-sitio.attachShadow({mode:'open'}).append(estilo,el('section',{ariaLabel:es?'Otros juegos':'Other games'},el('p',{},es?'Más juegos de ':'More games from ',marca),lista));
+sitio.attachShadow({mode:'open'}).append(estilo,el('section',{ariaLabel:es?'Otros juegos':'Other games'},el('p',{},es?'Más juegos de ':'More from ',marca),lista));
 }catch(e){console.warn('juegos.js',e)}})();
