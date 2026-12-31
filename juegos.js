@@ -1,5 +1,5 @@
 // La lista común de juegos. La cargan todos los juegos de irreflexiones.com, así que
-// al publicar este archivo cambian todos a la vez (tarda unos 10 minutos por la caché).
+// al publicar este archivo cambian todos a la vez (en un minuto o dos, al recargar).
 // - Para cambiar el nombre común: MARCA.
 // - Para añadir un juego: una línea más en JUEGOS (y pegar en su página el bloque del README).
 //   web: subdominio; idioma: el del juego, o los dos si se puede elegir; nombreEn: su nombre en inglés, si cambia; icono: su dibujo, de 64 por 64, en dos trazos (la forma, que va rellena, y los detalles); es y en: qué es, en cada idioma.
@@ -16,24 +16,36 @@ const JUEGOS=[
  {web:'lasthandup',nombre:'Last Hand Up',idioma:'en',icono:['M20 60V46L7 33Q5 26 12 27L20 34V15Q23 10 27 15V28 9Q31 4 35 9V28 12Q39 7 43 12V30 19Q47 14 51 19V42Q50 50 44 54V60Z',''],es:'Para confesar, en inglés',en:'For owning up'},
 ];
 const sitio=document.getElementById('juegos');
-if(!sitio||sitio.shadowRoot)return;
-const raiz=sitio.attachShadow({mode:'open'}),yo=j=>location.hostname===j.web+'.irreflexiones.com';
+if(!sitio)return;
+// El navegador guarda este archivo 10 minutos. Por eso la copia guardada pinta la lista
+// enseguida y pide otra recién publicada, que solo repinta si algo ha cambiado.
+const src=document.currentScript?.src||'',version=JSON.stringify([MARCA,JUEGOS]);
+if(src&&!src.includes('?'))document.head.append(Object.assign(document.createElement('script'),{async:true,src:src+'?t='+Date.now()}));
+if(sitio.version===version)return;
+sitio.version=version;sitio.vigia?.disconnect();
+const raiz=sitio.shadowRoot||sitio.attachShadow({mode:'open'}),yo=j=>location.hostname===j.web+'.irreflexiones.com';
 const pinta=()=>{
 const lang=document.documentElement.lang,es=lang==='es',habla=j=>j.idioma.split(' ').includes(lang);
 // Primero los juegos en el idioma de la página.
 const otros=JUEGOS.filter(j=>!yo(j)).sort((a,b)=>habla(b)-habla(a));
 const el=(t,p,...h)=>{const e=Object.assign(document.createElement(t),p);e.append(...h);return e};
 const estilo=el('style',{textContent:`
-section{padding:16px 5px 20px 0;font-size:16px;line-height:1.25;color:#1a1f4d}
+section{container-type:inline-size;padding:16px 5px 20px 0;font-size:16px;line-height:1.25;color:#1a1f4d}
 p{margin:0 0 10px;font-weight:700}
 p a{color:inherit;font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;text-decoration-color:#ff4f7b;text-decoration-thickness:3px;text-underline-offset:3px}
-div{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+div{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:10px}
 div a{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 8px;align-items:center;min-height:76px;padding:8px;border-radius:3px;text-decoration:none;color:#1a1f4d;background:#d9e1ff}
 div a:nth-child(4n+2),div a:nth-child(4n+3){background:#ffd7e0}
 svg{width:40px;height:40px;grid-row:1/3}
 b{font-weight:700;align-self:end}
 span{font-size:14px;font-weight:500;align-self:start}
 b:lang(en),b:lang(es){overflow-wrap:break-word}
+@container (max-width:400px){
+div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+div a{grid-template-columns:30px minmax(0,1fr);gap:0 6px;padding:8px 5px}
+svg{width:30px;height:30px}
+b{font-size:15px;letter-spacing:-.01em}
+}
 a:hover b{text-decoration:underline;text-decoration-color:#ff4f7b;text-decoration-thickness:3px}
 a:focus-visible{outline:4px solid #ff4f7b;outline-offset:3px}`});
 const marca=el('a',{href:MARCA.url,textContent:MARCA.nombre});
@@ -45,5 +57,5 @@ raiz.replaceChildren(estilo,el('section',{ariaLabel:es?'Otros juegos':'Other gam
 };
 pinta();
 // Los juegos con selector cambian el idioma de la página: la lista lo sigue.
-new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+(sitio.vigia=new MutationObserver(pinta)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 }catch(e){console.warn('juegos.js',e)}})();
